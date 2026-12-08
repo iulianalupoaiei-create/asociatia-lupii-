@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asociația Lupii Tineri | Protecția Animalelor, Legislație & Adopții Buhuși (CIF 33341250)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f2f7f4',
+                            100: '#e0ebe4',
+                            200: '#c2d8ca',
+                            300: '#98bca6',
+                            400: '#6a9b7e',
+                            500: '#497e60',
+                            600: '#36644a',
+                            700: '#2b503c',
+                            800: '#244031',
+                            900: '#1e3529',
+                            950: '#122119',
+                        },
+                        earth: {
+                            50: '#faf8f5',
+                            100: '#f3efe8',
+                            200: '#e6ddd0',
+                            300: '#d4c4ae',
+                            400: '#bfa586',
+                            500: '#ad8b67',
+                            600: '#9c7653',
+                            700: '#825f44',
+                            800: '#6b4e3b',
+                            900: '#574133',
+                        },
+                        amberbtn: {
+                            500: '#d96b1f',
+                            600: '#bf5712',
+                            700: '#9c430e',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .tab-active {
+            background-color: #2b503c;
+            color: #ffffff;
+            border-color: #2b503c;
+        }
+        .editable-highlight {
+            outline: 2px dashed #d96b1f;
+            outline-offset: 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+        }
+        .editable-highlight:hover::after {
+            content: "Click pentru a modifica doar acest element";
+            position: absolute;
+            top: -28px;
+            right: 0;
+            background: #d96b1f;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px;
+            z-index: 40;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-earth-50 text-stone-800 font-sans antialiased selection:bg-forest-200 selection:text-forest-900">
+
+    <!-- BARA SUPERIOARĂ INFORMATIVĂ -->
+    <div class="bg-forest-950 text-forest-100 text-xs py-2 px-4 border-b border-forest-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center gap-3 md:gap-6">
+                <span class="flex items-center gap-1.5 font-medium">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amberbtn-500"></i>
+                    CIF / Nr. Înregistrare: <strong class="text-white">33341250</strong>
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-forest-300"></i>
+                    Orașul Buhuși, Jud. Bacău, România
+                </span>
+                <a href="mailto:asociatia.lupiitineri@yahoo.com" class="hidden sm:flex items-center gap-1.5 hover:text-white transition">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-forest-300"></i>
+                    asociatia.lupiitineri@yahoo.com
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="admin-status-pill" class="hidden bg-emerald-600 text-white px-2.5 py-0.5 rounded-full text-[11px] font-semibold items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    Admin Conectat
+                </span>
+                <span class="hidden md:inline text-forest-300">Accesări: <strong id="top-visits-count" class="text-white">0</strong></span>
+                <button type="button" onclick="openAdminModal()" class="bg-forest-800 hover:bg-forest-700 text-white px-2.5 py-1 rounded flex items-center gap-1.5 transition border border-forest-700 font-medium">
+                    <i data-lucide="lock" id="top-admin-lock-icon" class="w-3.5 h-3.5 text-amberbtn-500"></i>
+                    <span>Panou Admin</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANTET & NAVIGAȚIE -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-earth-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#acasa" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-forest-700 to-forest-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3L8 7L4 5L5 12C5 16.5 8 20 12 21C16 20 19 16.5 19 12L20 5L16 7L12 3Z"/>
+                            <circle cx="9.5" cy="12.5" r="1" fill="currentColor"/>
+                            <circle cx="14.5" cy="12.5" r="1" fill="currentColor"/>
+                            <path d="M10.5 16.5L12 17.5L13.5 16.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-serif font-bold text-lg sm:text-xl text-forest-900 leading-tight">Asociația Lupii Tineri</span>
+                        <span class="block text-xs text-earth-700 font-medium tracking-wide">Legislație • Mediere Socială • Adopții Buhuși</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 text-sm font-medium text-stone-700">
+                    <a href="#acasa" class="px-2.5 py-2 rounded-lg hover:bg-forest-50 hover:text-forest-800 transition">Acasă</a>
+                    <a href="#legislatie" class="px-2.5 py-2 rounded-lg hover:bg-forest-50 hover:text-forest-800 transition">Legislație & Amenzi</a>
+                    <a href="#morala-vs-lege" class="px-2.5 py-2 rounded-lg hover:bg-forest-50 hover:text-forest-800 transition">Moral vs. Legal</a>
+                    <a href="#adapost" class="px-2.5 py-2 rounded-lg hover:bg-forest-50 hover:text-forest-800 transition">Adăpost & Control</a>
+                    <a href="#adoptii" class="px-2.5 py-2 rounded-lg bg-forest-50 text-forest-800 font-semibold hover:bg-forest-100 transition">Adopții Câini</a>
+                    <a href="#iarna-educatie" class="px-2.5 py-2 rounded-lg hover:bg-forest-50 hover:text-forest-800 transition">Iarnă & Educație</a>
+                    <a href="#contact" class="ml-2 bg-amberbtn-500 hover:bg-amberbtn-600 text-white px-4 py-2.5 rounded-xl font-semibold shadow-sm transition">
+                        Contact
+                    </a>
+                </nav>
+
+                <button type="button" id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-stone-700 hover:bg-earth-100" aria-label="Meniu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-earth-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <a href="#acasa" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-forest-50">1. Acasă & Scop Asociație</a>
+            <a href="#legislatie" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-forest-50">2–4. Obligații, Amenzi & Neocolirea Legii</a>
+            <a href="#morala-vs-lege" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-forest-50">5. Norme Morale vs. Norme Legale</a>
+            <a href="#adapost" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-forest-50">6–7. Adăpost Buhuși & Organe de Control</a>
+            <a href="#adoptii" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-forest-800 bg-forest-50">8. Slide-uri Câini spre Adopție</a>
+            <a href="#iarna-educatie" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-forest-50">9–10. Sfaturi Iarnă Rural & Educație Copii</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 mt-2 rounded-xl text-center text-base font-semibold bg-amberbtn-500 text-white">Contact & Mesaje</a>
+        </div>
+    </header>
+
+    <!-- BANNER MOD EDITARE VIZUALĂ PUNCTUALĂ -->
+    <div id="inline-edit-banner" class="hidden sticky top-20 z-30 bg-amberbtn-600 text-white py-2.5 px-4 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div class="flex items-center gap-2">
+                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                <span><strong>Mod Editare Punctuală Activ:</strong> Apasă pe orice text sau imagine încadrată portocaliu pentru a o schimba individual, apoi apasă „Descarcă index.html actualizat” din Panoul Admin.</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openAdminModal()" class="bg-forest-950 text-white px-3 py-1 rounded-lg font-semibold text-xs hover:bg-forest-900">
+                    Panou Admin / Export
+                </button>
+                <button type="button" onclick="toggleInlineEdit(false)" class="bg-white text-amberbtn-700 px-3 py-1 rounded-lg font-semibold text-xs hover:bg-earth-50">
+                    Închide Editarea
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. HERO & PREZENTARE ASOCIAȚIA LUPII TINERI -->
+    <section id="acasa" class="relative overflow-hidden bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-white py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-800 border border-forest-600/50 text-forest-100 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-amberbtn-500 animate-pulse"></span>
+                        <span>Asociația Lupii Tineri • Înregistrată cu nr. 33341250 • Buhuși, Bacău</span>
+                    </div>
+
+                    <h1 data-editable="hero_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+                        Ameliorăm relațiile sociale dintre câinii fără stăpân și oameni prin lege, educație și responsabilitate.
+                    </h1>
+
+                    <p data-editable="hero_subtitle" class="text-forest-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        <strong>Asociația Lupii Tineri</strong> (CIF <code>33341250</code>) acționează pe teritoriul României și în orașul <strong>Buhuși</strong> pentru echilibru comunitar, aplicarea riguroasă a legislației privind protecția animalelor, promovarea sterilizării, a adopției responsabile și a medierii între cetățeni și animale.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#adoptii" class="bg-amberbtn-500 hover:bg-amberbtn-600 text-white px-6 py-3.5 rounded-xl font-semibold shadow-lg transition flex items-center gap-2">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                            <span>Căței spre Adopție</span>
+                        </a>
+                        <a href="#legislatie" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 rounded-xl font-semibold transition flex items-center gap-2">
+                            <i data-lucide="scale" class="w-5 h-5"></i>
+                            <span>Legislație & Sancțiuni</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-forest-700/80">
+                        <div>
+                            <div class="text-lg sm:text-2xl font-bold text-amberbtn-500">Legalitate</div>
+                            <div class="text-xs sm:text-sm text-forest-200">O.U.G. 155/2001 & Legea 205/2004</div>
+                        </div>
+                        <div>
+                            <div class="text-lg sm:text-2xl font-bold text-amberbtn-500">Prevenție</div>
+                            <div class="text-xs sm:text-sm text-forest-200">Sterilizare & microcipare RECS</div>
+                        </div>
+                        <div>
+                            <div class="text-lg sm:text-2xl font-bold text-amberbtn-500">Educație</div>
+                            <div class="text-xs sm:text-sm text-forest-200">Copii, tineri și proprietari</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-forest-700/70 bg-forest-900">
+                        <img data-editable-img="hero_image"
+                             src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x600/2b503c/ffffff?text=Asociatia+Lupii+Tineri+Buhusi'"
+                             alt="Câini în natură - Asociația Lupii Tineri Buhuși"
+                             class="w-full h-80 sm:h-96 object-cover">
+                        <div class="bg-forest-950 p-4 text-xs sm:text-sm text-forest-100 flex items-center justify-between">
+                            <span>Armonie socială și respectarea legii în Buhuși</span>
+                            <span class="text-amberbtn-500 font-semibold">CIF 33341250</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2, 3, 4. LEGISLAȚIA ROMÂNIEI PE CAPITOLE ȘI ARTICOLE -->
+    <section id="legislatie" class="py-16 lg:py-20 bg-white border-b border-earth-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-forest-700 font-semibold text-sm uppercase tracking-wider">Cadrul Juridic Aplicabil pe Teritoriul României</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900 mt-2">
+                    Obligații Legale, Amenzi și Imposibilitatea Ocolirii Legii
+                </h2>
+                <p class="text-stone-600 mt-3 text-sm sm:text-base">
+                    Respectarea normelor legale protejează cetățenii, reduce abandonul și previne sancțiunile. Mai jos regăsiți prevederile legale cu trimitere directă la capitolele și articolele de lege.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button type="button" onclick="switchLawTab('tab-obligatii')" id="btn-tab-obligatii" class="law-tab-btn tab-active px-5 py-3 rounded-xl font-semibold text-sm sm:text-base border border-earth-300 transition flex items-center gap-2 shadow-sm">
+                    <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                    <span>1. Obligațiile Proprietarilor</span>
+                </button>
+                <button type="button" onclick="switchLawTab('tab-amenzi')" id="btn-tab-amenzi" class="law-tab-btn bg-earth-50 text-stone-700 hover:bg-forest-50 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base border border-earth-300 transition flex items-center gap-2">
+                    <i data-lucide="banknote" class="w-4 h-4"></i>
+                    <span>2. Norme & Amenzi Prevăzute</span>
+                </button>
+                <button type="button" onclick="switchLawTab('tab-ocolire')" id="btn-tab-ocolire" class="law-tab-btn bg-earth-50 text-stone-700 hover:bg-forest-50 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base border border-earth-300 transition flex items-center gap-2">
+                    <i data-lucide="shield-ban" class="w-4 h-4"></i>
+                    <span>3. Cum NU se poate ocoli legea</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: OBLIGAȚIILE PROPRIETARILOR -->
+            <div id="tab-obligatii" class="law-tab-content grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-earth-50 rounded-2xl p-6 border border-earth-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-forest-800 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
+                            O.U.G. nr. 155/2001 • Cap. III, Art. 13² – 13⁴
+                        </span>
+                        <h3 class="text-lg font-bold text-forest-900 mb-2">Microcipare, Înregistrare RECS & Sterilizare</h3>
+                        <p data-editable="law_1_text" class="text-stone-700 text-sm leading-relaxed">
+                            Conform <strong>O.U.G. nr. 155/2001 (Capitolul III)</strong> și <strong>Ordinului ANSVSA nr. 1/2014 (Capitolul II)</strong>:
+                            <br>• Proprietarilor le revine obligația identificării prin <strong>microcipare și înregistrării în RECS</strong> (Registrul de Evidență a Câinilor cu Stăpân) în termen de maximum 90 de zile de la fătare și obligatoriu înainte de vânzare, donare sau ieșire în spațiul public.
+                            <br>• Este <strong>obligatorie sterilizarea</strong> câinilor cu sau fără stăpân aparținând rasei comune și a metișilor acestora (excepție fac doar câinii cu pedigree sau cei cu contraindicație medicală certificată de medicul veterinar).
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-earth-200 text-xs text-forest-700 font-semibold">
+                        Temei: O.U.G. 155/2001 Cap. III & Ordin ANSVSA 1/2014 Cap. II
+                    </div>
+                </div>
+
+                <div class="bg-earth-50 rounded-2xl p-6 border border-earth-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-forest-800 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
+                            Legea nr. 205/2004 • Cap. II, Art. 5 & Art. 6
+                        </span>
+                        <h3 class="text-lg font-bold text-forest-900 mb-2">Bunăstare, Adăpost, Vaccinare & Interzicerea Abandonului</h3>
+                        <p data-editable="law_2_text" class="text-stone-700 text-sm leading-relaxed">
+                            Conform <strong>Legii nr. 205/2004 privind protecția animalelor (Capitolul II – Condiții privind deținerea animalelor)</strong>:
+                            <br>• Deținătorii trebuie să asigure un adăpost corespunzător, hrană și apă potabilă zilnic, posibilitate de mișcare, îngrijire medicală, <strong>vaccinare antirabică anuală</strong> și deparazitare.
+                            <br>• <strong>Art. 6 alin. (2) lit. f)</strong> interzice abandonul și/sau alungarea unui animal a cărui existență depinde de îngrijirea omului.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-earth-200 text-xs text-forest-700 font-semibold">
+                        Temei: Legea 205/2004 (republicată), Cap. II, Art. 5–6
+                    </div>
+                </div>
+
+                <div class="bg-earth-50 rounded-2xl p-6 border border-earth-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-forest-800 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">
+                            O.U.G. nr. 55/2002 • Cap. II & Legea 61/1991
+                        </span>
+                        <h3 class="text-lg font-bold text-forest-900 mb-2">Controlul Deplasării & Câini Periculoși/Agresivi</h3>
+                        <p data-editable="law_3_text" class="text-stone-700 text-sm leading-relaxed">
+                            Conform <strong>O.U.G. nr. 55/2002 (Capitolul II – Obligațiile deținătorilor)</strong> și <strong>Legii nr. 61/1991, Art. 2 pct. 17</strong>:
+                            <br>• Proprietarii trebuie să împiedice ieșirea necontrolată a câinilor din curți sau proprietăți private și să asigure supravegherea acestora pe domeniul public.
+                            <br>• Câinii încadrați în categoriile I și II (periculoși/agresivi) se declară la Poliție, se înregistrează la Asociația Chinologică și se plimbă obligatoriu cu lesă și botniță.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-earth-200 text-xs text-forest-700 font-semibold">
+                        Temei: O.U.G. 55/2002 Cap. II, Art. 3–6 & Legea 61/1991
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: NORMELE DE APLICARE ȘI AMENZILE -->
+            <div id="tab-amenzi" class="law-tab-content hidden">
+                <div class="bg-white rounded-2xl border border-earth-200 shadow-sm overflow-hidden">
+                    <div class="bg-forest-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-base sm:text-lg">Normele de Aplicare și Sancțiunile Prevăzute de Lege în România</h3>
+                        <span class="text-xs text-forest-200">Constatate de Poliția Animalelor, D.S.V.S.A. și Poliția Locală</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-earth-100 text-forest-900 border-b border-earth-200">
+                                    <th class="py-3.5 px-4 font-bold">Fapta / Încălcarea Normei Legale</th>
+                                    <th class="py-3.5 px-4 font-bold">Actul Normativ, Capitolul & Articolul</th>
+                                    <th class="py-3.5 px-4 font-bold">Regimul Sancționator Aplicabil</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-earth-200 text-stone-700">
+                                <tr class="hover:bg-earth-50">
+                                    <td class="py-3.5 px-4 font-medium">Nesterilizarea câinilor de rasă comună sau a metișilor acestora</td>
+                                    <td class="py-3.5 px-4">O.U.G. nr. 155/2001, Cap. III, Art. 13² & Cap. IV–V (Sancțiuni)</td>
+                                    <td class="py-3.5 px-4 font-bold text-red-700">Amendă: 5.000 – 10.000 lei</td>
+                                </tr>
+                                <tr class="hover:bg-earth-50">
+                                    <td class="py-3.5 px-4 font-medium">Neidentificarea prin microcipare, neînregistrarea în RECS sau neefectuarea vaccinării antirabice</td>
+                                    <td class="py-3.5 px-4">O.U.G. nr. 155/2001, Art. 13⁴ / H.G. nr. 1059/2013 & H.G. nr. 984/2005</td>
+                                    <td class="py-3.5 px-4 font-bold text-red-700">Amendă: 2.000 – 5.000 lei</td>
+                                </tr>
+                                <tr class="hover:bg-earth-50">
+                                    <td class="py-3.5 px-4 font-medium">Abandonul și/sau alungarea unui animal aflat în proprietate sau îngrijire</td>
+                                    <td class="py-3.5 px-4">Legea nr. 205/2004, Cap. II, Art. 6 alin. (2) lit. f) & Cap. VI, Art. 25</td>
+                                    <td class="py-3.5 px-4 font-bold text-red-700">Amendă: 3.000 – 12.000 lei</td>
+                                </tr>
+                                <tr class="hover:bg-earth-50">
+                                    <td class="py-3.5 px-4 font-medium">Neasigurarea unui adăpost corespunzător, a hranei, apei sau îngrijirii medicale</td>
+                                    <td class="py-3.5 px-4">Legea nr. 205/2004, Cap. II, Art. 5 alin. (1) & Cap. VI, Art. 25</td>
+                                    <td class="py-3.5 px-4 font-bold text-red-700">Amendă: 3.000 – 12.000 lei</td>
+                                </tr>
+                                <tr class="hover:bg-earth-50">
+                                    <td class="py-3.5 px-4 font-medium">Lăsarea în libertate ori fără supraveghere a câinilor pe domeniul public</td>
+                                    <td class="py-3.5 px-4">Legea nr. 61/1991, Art. 2 pct. 17 / O.U.G. nr. 55/2002, Cap. III</td>
+                                    <td class="py-3.5 px-4 font-bold text-amberbtn-700">Amendă: 100 – 500 lei (până la 3.000 lei pt. câini agresivi)</td>
+                                </tr>
+                                <tr class="hover:bg-red-50/60 bg-red-50/30">
+                                    <td class="py-3.5 px-4 font-bold text-red-900">Uciderea animalelor fără drept, schingiuirea, rănirea intenționată sau organizarea de lupte</td>
+                                    <td class="py-3.5 px-4 font-medium text-red-900">Legea nr. 205/2004 (modificată prin Legea 138/2022), Cap. VI, Art. 25 alin. (1)</td>
+                                    <td class="py-3.5 px-4 font-bold text-red-800">INFRACȚIUNE: Închisoare de la 2 la 7 ani</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CUM NU ESTE POSIBILĂ OCOLIREA LEGII -->
+            <div id="tab-ocolire" class="law-tab-content hidden">
+                <div class="bg-earth-50 rounded-2xl p-6 sm:p-8 border border-earth-200 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-red-700 text-white rounded-xl shrink-0">
+                            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-forest-900">Modul în care NU este posibilă ocolirea legii și măsurile complementare</h3>
+                            <p data-editable="ocolire_intro" class="text-stone-600 text-sm sm:text-base mt-1">
+                                Cadrul legislativ din România este interconectat digital și administrativ. Încercarea de a ascunde identitatea câinelui sau de a eluda obligațiile legale atrage automat măsuri complementare severe.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-xl border border-earth-200 space-y-2">
+                            <h4 class="font-bold text-forest-900 flex items-center gap-2">
+                                <i data-lucide="cpu" class="w-5 h-5 text-amberbtn-600"></i>
+                                1. Trasabilitatea RECS și Blocajul Sanitar-Veterinar
+                            </h4>
+                            <p data-editable="ocolire_trasabilitate" class="text-sm text-stone-700 leading-relaxed">
+                                Conform <strong>Ordinului ANSVSA nr. 1/2014, Cap. II, Art. 6</strong>, niciun medic veterinar nu are dreptul legal să efectueze vaccinarea antirabică sau să elibereze carnet de sănătate unui câine nemicrocipat. Codul unic al microcipului este legat permanent de CNP-ul proprietarului în RECS, iar verificările în teren, declarațiile martorilor și imaginile video permit identificarea deținătorului chiar și în cazul abandonului.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-earth-200 space-y-2">
+                            <h4 class="font-bold text-forest-900 flex items-center gap-2">
+                                <i data-lucide="file-warning" class="w-5 h-5 text-amberbtn-600"></i>
+                                2. Sancționarea Declarațiilor False privind Pierderea
+                            </h4>
+                            <p data-editable="ocolire_declaratii" class="text-sm text-stone-700 leading-relaxed">
+                                Declararea mincinoasă la medicul veterinar sau la Poliție că un câine abandonat „a fugit” sau „a fost furat”, fără notificarea dispariției în termenul legal de 7 zile (<em>Ordinul ANSVSA nr. 1/2014, Art. 14</em>), atrage atât amenda pentru abandon (3.000 – 12.000 lei), cât și răspunderea penală pentru <strong>fals în declarații (Codul Penal, Art. 326)</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-forest-900 text-white rounded-xl p-6">
+                        <h4 class="font-bold text-lg text-amberbtn-500 mb-3 flex items-center gap-2">
+                            <i data-lucide="gavel" class="w-5 h-5"></i>
+                            Măsurile Complementare Aplicabile la Încercarea de Ocolire a Legii:
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                            <div class="bg-forest-800/90 p-4 rounded-lg border border-forest-700">
+                                <strong class="block text-white mb-1">Ordin de Plasare în Adăpost</strong>
+                                <span class="text-forest-200 text-xs">Poliția Animalelor dispune ridicarea imediată a câinelui (45 zile, <em>Legea 205/2004, Art. 24¹</em>), iar deținătorul suportă integral cheltuielile de cazare, hrană și tratament.</span>
+                            </div>
+                            <div class="bg-forest-800/90 p-4 rounded-lg border border-forest-700">
+                                <strong class="block text-white mb-1">Confiscarea Animalului</strong>
+                                <span class="text-forest-200 text-xs">Conform <em>O.U.G. nr. 55/2002, Art. 13</em>, nerespectarea obligațiilor legale de deținere duce la confiscarea câinelui de către organele de poliție.</span>
+                            </div>
+                            <div class="bg-forest-800/90 p-4 rounded-lg border border-forest-700">
+                                <strong class="block text-white mb-1">Interdicția de a Deține Animale</strong>
+                                <span class="text-forest-200 text-xs">Instanța poate interzice persoanei sancționate dreptul de a mai deține animale pe o perioadă cuprinsă între <strong>1 și 5 ani</strong> (<em>Legea 205/2004, Cap. VI</em>).</span>
+                            </div>
+                            <div class="bg-forest-800/90 p-4 rounded-lg border border-forest-700">
+                                <strong class="block text-white mb-1">Răspundere Civilă și Penală</strong>
+                                <span class="text-forest-200 text-xs">Proprietarul răspunde material și penal pentru orice accident rutier sau vătămare produsă de un câine lăsat nesupravegheat (<em>Codul Civil, Art. 1375</em>).</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. NORMELE LEGALE VERSUS NORMELE MORALE -->
+    <section id="morala-vs-lege" class="py-16 lg:py-20 bg-earth-50 border-b border-earth-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amberbtn-600 font-semibold text-sm uppercase tracking-wider">Mediere Comunitară & Responsabilitate Civică</span>
+                <h2 data-editable="moral_heading" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900 mt-2">
+                    Normele Legale versus Normele Morale ale Cetățenilor
+                </h2>
+                <p data-editable="moral_intro" class="text-stone-600 mt-3 text-sm sm:text-base">
+                    Multe acțiuni pornesc din compasiune, însă atunci când ignoră legislația și normele sanitar-veterinare, produc efecte negative grave atât asupra vieții sociale din Buhuși, cât și asupra câinilor implicați:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden border border-earth-200 shadow-sm">
+                    <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-bold text-lg">1. Hrănirea câinilor pe domeniul public</h3>
+                        <i data-lucide="utensils-crossed" class="w-5 h-5 text-amberbtn-500"></i>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                            <span class="text-xs font-bold uppercase text-amber-800 block mb-1">Ce pare moral la prima vedere:</span>
+                            <p class="text-sm text-stone-700">
+                                „Le las mâncare lângă scara blocului, în parcare sau pe marginea drumului pentru că îmi este milă de ei.”
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-red-50/70 border border-red-200">
+                            <span class="text-xs font-bold uppercase text-red-800 block mb-1">Consecințele negative reale (sociale și pentru câini):</span>
+                            <ul class="text-sm text-stone-700 space-y-2 list-disc pl-4">
+                                <li><strong>Formarea haitelor teritoriale:</strong> Câinii hrăniți într-un punct fix își apără acel teritoriu prin lătrat și agresivitate față de trecători, copii sau bicicliști.</li>
+                                <li><strong>Expunerea câinilor la pericole:</strong> Fixarea în parcări sau lângă șosele duce la accidente rutiere, conflicte cu vecinii și riscul actelor ilegale de otrăvire.</li>
+                                <li><strong>Încălcarea normelor de salubritate:</strong> Resturile alimentare atrag rozătoare și atrag sancțiuni din partea Poliției Locale.</li>
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-forest-50 border border-forest-200 text-sm text-forest-900 font-medium flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-forest-600 shrink-0"></i>
+                            <span><strong>Gestul cu adevărat moral și legal:</strong> Adoptă câinele în curte/casă și sterilizează-l, sau anunță adăpostul Asociației Lupii Tineri pentru preluare în siguranță.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden border border-earth-200 shadow-sm">
+                    <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-bold text-lg">2. Lăsarea liberă a câinilor pe domeniul public</h3>
+                        <i data-lucide="door-open" class="w-5 h-5 text-amberbtn-500"></i>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                            <span class="text-xs font-bold uppercase text-amber-800 block mb-1">Ce pare moral la prima vedere:</span>
+                            <p class="text-sm text-stone-700">
+                                „Îi deschid poarta curții câteva ore să se plimbe liber pe stradă, că este blând și se întoarce singur acasă.”
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-red-50/70 border border-red-200">
+                            <span class="text-xs font-bold uppercase text-red-800 block mb-1">Consecințele negative reale (sociale și pentru câini):</span>
+                            <ul class="text-sm text-stone-700 space-y-2 list-disc pl-4">
+                                <li><strong>Înmulțirea necontrolată:</strong> Un câine nesterilizat lăsat liber generează zeci de pui nedoriți care ajung abandonați pe raza orașului Buhuși.</li>
+                                <li><strong>Accidente și insecuritate civică:</strong> Chiar și un câine blând poate speria pietonii sau poate provoca accidente rutiere grave.</li>
+                                <li><strong>Răspundere contravențională și civilă:</strong> Proprietarul este amendat (<em>Legea 61/1991</em>), iar câinele poate fi ridicat de serviciul public.</li>
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-forest-50 border border-forest-200 text-sm text-forest-900 font-medium flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-forest-600 shrink-0"></i>
+                            <span><strong>Gestul cu adevărat moral și legal:</strong> Împrejmuirea sigură a curții, sterilizarea obligatorie și plimbarea câinelui exclusiv în lesă.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 & 7. ADĂPOSTUL BUHUȘI & ORGANELE DE CONTROL -->
+    <section id="adapost" class="py-16 lg:py-20 bg-white border-b border-earth-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-forest-700 font-semibold text-sm uppercase tracking-wider">Activitate Concesionată & Control Instituțional</span>
+                <h2 data-editable="shelter_heading" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900 mt-2">
+                    „Gestionarea câinilor fără stăpân de pe raza orașului Buhuși”
+                </h2>
+                <p data-editable="shelter_intro" class="text-stone-600 mt-4 text-base sm:text-lg">
+                    Asociația Lupii Tineri (CIF <code>33341250</code>) desfășoară activitatea concesionată de gestionare a câinilor fără stăpân din Buhuși cu respectarea strictă a normelor sanitar-veterinare și a drepturilor animalelor.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                <div class="bg-earth-50 rounded-2xl p-6 sm:p-8 border border-earth-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-forest-700 text-white rounded-xl">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest-900">Activitatea Adăpostului Buhuși</h3>
+                    </div>
+
+                    <div class="rounded-xl overflow-hidden h-56">
+                        <img data-editable-img="shelter_image"
+                             src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x450/497e60/ffffff?text=Adapost+Buhusi'"
+                             alt="Adăpostul Asociației Lupii Tineri Buhuși"
+                             class="w-full h-full object-cover">
+                    </div>
+
+                    <p data-editable="shelter_details" class="text-stone-700 text-sm sm:text-base leading-relaxed">
+                        Conform <strong>O.U.G. nr. 155/2001 (Cap. II & Cap. III)</strong> și <strong>H.G. nr. 1059/2013</strong>, fiecare câine preluat de pe domeniul public al orașului Buhuși parcurge etape legale documentate în registrul unic de evidență:
+                    </p>
+
+                    <ul class="space-y-3 text-sm sm:text-base text-stone-700">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-forest-100 text-forest-800 font-bold flex items-center justify-center shrink-0 text-xs mt-0.5">1</span>
+                            <span><strong>Capturare conform procedurii</strong> și transport în mijloace autorizate D.S.V.S.A., fără suferință inutilă.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-forest-100 text-forest-800 font-bold flex items-center justify-center shrink-0 text-xs mt-0.5">2</span>
+                            <span><strong>Examinare medicală, deparazitare și vaccinare</strong> (inclusiv vaccin antirabic obligatoriu) sub supraveghere veterinară.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-forest-100 text-forest-800 font-bold flex items-center justify-center shrink-0 text-xs mt-0.5">3</span>
+                            <span><strong>Sterilizare, microcipare în RECS, cazare</strong> și promovare activă pentru revendicare sau adopție gratuită responsabilă.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-forest-50 rounded-2xl p-6 sm:p-8 border border-forest-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-amberbtn-500 text-white rounded-xl">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-forest-900">Organele de Cercetare, Control și Aplicare a Legii</h3>
+                            <p class="text-xs text-forest-700">Instituții abilitate în gestionarea și respectarea drepturilor animalelor</p>
+                        </div>
+                    </div>
+
+                    <p data-editable="authorities_intro" class="text-stone-700 text-sm sm:text-base leading-relaxed">
+                        Respectarea drepturilor animalelor, verificarea adăpostului și sancționarea abuzurilor pe raza orașului Buhuși sunt asigurate prin colaborarea cu instituțiile statului:
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-xl border border-forest-200">
+                            <h4 class="font-bold text-forest-900 flex items-center gap-2 text-sm sm:text-base">
+                                <i data-lucide="badge-check" class="w-4 h-4 text-forest-600"></i>
+                                1. Poliția Animalelor – I.P.J. Bacău (Biroul pentru Protecția Animalelor)
+                            </h4>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-1">
+                                Organ de cercetare penală și constatare contravențională (<em>Legea nr. 205/2004</em>). Emite ordine de plasare a animalelor aflate în pericol (45 de zile) și investighează cazurile de cruzime sau abandon. Urgențe: <strong>112</strong>.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-forest-200">
+                            <h4 class="font-bold text-forest-900 flex items-center gap-2 text-sm sm:text-base">
+                                <i data-lucide="stethoscope" class="w-4 h-4 text-forest-600"></i>
+                                2. D.S.V.S.A. Bacău (Direcția Sanitară Veterinară și pentru Siguranța Alimentelor)
+                            </h4>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-1">
+                                Verifică condițiile de adăpostire, hrană, tratamentele medicale din adăpost, respectarea normelor sanitar-veterinare și evidența în baza națională RECS.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-forest-200">
+                            <h4 class="font-bold text-forest-900 flex items-center gap-2 text-sm sm:text-base">
+                                <i data-lucide="building-2" class="w-4 h-4 text-forest-600"></i>
+                                3. Primăria Orașului Buhuși & Poliția Locală Buhuși
+                            </h4>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-1">
+                                Monitorizează executarea contractului de concesiune, controlează respectarea obligației de sterilizare și microcipare la nivel local și aplică sancțiuni pentru lăsarea câinilor liberi pe domeniul public.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SLIDE-URI CÂINI OFERIȚI SPRE ADOPȚIE -->
+    <section id="adoptii" class="py-16 lg:py-20 bg-earth-100/70 border-b border-earth-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-amberbtn-600 font-semibold text-sm uppercase tracking-wider">Adopție Responsabilă • Adăpost „Asociația Lupii Tineri”</span>
+                    <h2 data-editable="adoption_heading" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-forest-900 mt-1">
+                        Căței oferiți spre adopție din adăpostul Buhuși
+                    </h2>
+                    <p class="text-stone-600 mt-2 max-w-2xl text-sm sm:text-base">
+                        Fiecare cățel are 2–3 fotografii, zona de proveniență, dimensiunea și necesitățile adoptatorilor. Adopția este <strong>gratuită</strong>, cu microcipare, vaccinare și sterilizare efectuate conform legii.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-stone-500 uppercase mr-1">Dimensiune:</span>
+                    <button type="button" onclick="filterDogs('Toate')" class="dog-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-forest-800 text-white transition" data-filter="Toate">Toți</button>
+                    <button type="button" onclick="filterDogs('Mică')" class="dog-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white text-stone-700 hover:bg-forest-50 border border-earth-300 transition" data-filter="Mică">Mică</button>
+                    <button type="button" onclick="filterDogs('Medie')" class="dog-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white text-stone-700 hover:bg-forest-50 border border-earth-300 transition" data-filter="Medie">Medie</button>
+                    <button type="button" onclick="filterDogs('Mare')" class="dog-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white text-stone-700 hover:bg-forest-50 border border-earth-300 transition" data-filter="Mare">Mare</button>
+                </div>
+            </div>
+
+            <div id="dogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- 9 & 10. SFATURI IARNĂ MEDIUL RURAL & EDUCAȚIA COPIILOR ȘI TINERILOR -->
+    <section id="iarna-educatie" class="py-16 lg:py-20 bg-white border-b border-earth-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden shadow-lg border border-earth-200">
+                        <img data-editable-img="winter_image"
+                             src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x600/36644a/ffffff?text=Ingrijire+Caini+Iarna'"
+                             alt="Îngrijirea câinilor în mediul rural pe timp de iarnă"
+                             class="w-full h-80 object-cover">
+                        <div class="bg-forest-900 text-forest-100 p-4 text-xs">
+                            Obligație legală și sanitar-veterinară conform <strong>Legii nr. 205/2004, Cap. II, Art. 5</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="text-forest-700 font-semibold text-sm uppercase tracking-wider">Bunăstare & Reguli Sanitare • Anotimpul de Iarnă</span>
+                    <h2 data-editable="winter_heading" class="font-serif text-2xl sm:text-3xl font-bold text-forest-900">
+                        Sfaturi pentru îngrijirea câinilor în mediul rural pe timp de iarnă
+                    </h2>
+                    <p data-editable="winter_intro" class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        În gospodăriile din mediul rural și zonele limitrofe orașului Buhuși, gerul și umezeala pun în pericol viața câinilor ținuți afară. Respectarea condițiilor de bunăstare este atât o datorie morală, cât și o obligație prevăzută de lege:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-earth-50 p-4 rounded-xl border border-earth-200">
+                            <h4 class="font-bold text-forest-900 text-sm flex items-center gap-2">
+                                <i data-lucide="home" class="w-4 h-4 text-amberbtn-600"></i>
+                                1. Cușcă Izolată Ridicată de la Sol
+                            </h4>
+                            <p class="text-xs sm:text-sm text-stone-700 mt-1.5">
+                                Cușca trebuie așezată pe picioare de lemn sau paleți (10–15 cm de la pământ) pentru a nu trage umezeala și înghețul, orientată ferit de vânt și prevăzută cu perdea groasă la intrare.
+                            </p>
+                        </div>
+
+                        <div class="bg-earth-50 p-4 rounded-xl border border-earth-200">
+                            <h4 class="font-bold text-forest-900 text-sm flex items-center gap-2">
+                                <i data-lucide="wheat" class="w-4 h-4 text-amberbtn-600"></i>
+                                2. Așternut Uscat din Paie Curate
+                            </h4>
+                            <p class="text-xs sm:text-sm text-stone-700 mt-1.5">
+                                Folosiți <strong>paie uscate</strong> schimbate săptămânal – izolează termic și nu rețin umezeala. Evitați păturile sau cârpele vechi care se umezesc și îngheață.
+                            </p>
+                        </div>
+
+                        <div class="bg-earth-50 p-4 rounded-xl border border-earth-200">
+                            <h4 class="font-bold text-forest-900 text-sm flex items-center gap-2">
+                                <i data-lucide="droplets" class="w-4 h-4 text-amberbtn-600"></i>
+                                3. Apă Neînghețată & Hrană Energetică
+                            </h4>
+                            <p class="text-xs sm:text-sm text-stone-700 mt-1.5">
+                                Schimbați apa de 2–3 ori pe zi în vase de plastic gros (nu metalice) pentru a nu îngheța și suplimentați rația zilnică de hrană cu 20–30% în perioadele geroase.
+                            </p>
+                        </div>
+
+                        <div class="bg-earth-50 p-4 rounded-xl border border-earth-200">
+                            <h4 class="font-bold text-forest-900 text-sm flex items-center gap-2">
+                                <i data-lucide="link" class="w-4 h-4 text-amberbtn-600"></i>
+                                4. Condiții Legale de Legare și Mișcare
+                            </h4>
+                            <p class="text-xs sm:text-sm text-stone-700 mt-1.5">
+                                Zgardă din material textil/piele (nu lanț direct pe piele), lanț de minimum 2 metri cu vârtej și perioade zilnice de mișcare liberă în curtea împrejmuită.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-forest-900 to-forest-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block bg-amberbtn-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Educație Civică & Siguranță • Urban și Rural
+                        </span>
+                        <h2 data-editable="kids_heading" class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                            Educația copiilor și tinerilor în comportamentul față de câini
+                        </h2>
+                        <p data-editable="kids_intro" class="text-forest-100 text-sm sm:text-base leading-relaxed">
+                            Formarea unei relații sănătoase între tineri și animale previne incidentele pe stradă sau în curte și cultivă respectul față de lege și viață, atât în mediul urban, cât și în mediul rural:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="bg-forest-950/60 p-4 rounded-xl border border-forest-700">
+                                <div class="font-bold text-amberbtn-500 text-sm mb-1">1. Regula „Fii ca un Copac”</div>
+                                <p class="text-xs sm:text-sm text-forest-100">
+                                    Dacă un câine necunoscut se apropie, <strong>nu fugi și nu țipa</strong>! Alergatul declanșează instinctul de urmărire. Stai nemișcat, cu mâinile pe lângă corp și privirea în jos până se îndepărtează.
+                                </p>
+                            </div>
+                            <div class="bg-forest-950/60 p-4 rounded-xl border border-forest-700">
+                                <div class="font-bold text-amberbtn-500 text-sm mb-1">2. Fără pietre, bețe sau provocări</div>
+                                <p class="text-xs sm:text-sm text-forest-100">
+                                    Lovirea sau sperierea câinilor produce reacții defensive și reprezintă acte de cruzime sancționate de lege. Calmarea și respectul mențin siguranța.
+                                </p>
+                            </div>
+                            <div class="bg-forest-950/60 p-4 rounded-xl border border-forest-700">
+                                <div class="font-bold text-amberbtn-500 text-sm mb-1">3. Cere mereu acordul stăpânului</div>
+                                <p class="text-xs sm:text-sm text-forest-100">
+                                    Înainte de a mângâia un câine în lesă, întreabă proprietarul dacă ai voie și lasă câinele să îți miroasă dosul palmei înainte.
+                                </p>
+                            </div>
+                            <div class="bg-forest-950/60 p-4 rounded-xl border border-forest-700">
+                                <div class="font-bold text-amberbtn-500 text-sm mb-1">4. Respectă spațiul câinelui</div>
+                                <p class="text-xs sm:text-sm text-forest-100">
+                                    Atât la oraș, cât și la țară, nu te apropia de bolul de mâncare al câinelui, de cușca lui sau de o cățea cu pui.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl overflow-hidden border-2 border-forest-600 shadow-lg">
+                            <img data-editable-img="kids_image"
+                                 src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/800x600/244031/ffffff?text=Educatie+Copii+si+Caini'"
+                                 alt="Socializare responsabilă între tineri și câini"
+                                 class="w-full h-80 object-cover">
+                            <div class="bg-forest-950 p-4 text-xs text-forest-200 text-center">
+                                Socializare responsabilă și cunoașterea limbajului canin în comunitatea Buhuși
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT, CĂSUȚĂ DE MESAJE & MENȚIUNI -->
+    <section id="contact" class="py-16 lg:py-20 bg-earth-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-earth-200 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <div class="p-2 bg-amber-100 text-amberbtn-600 rounded-xl">
+                        <i data-lucide="newspaper" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-forest-900">Mențiuni Oficiale & Noutăți legate de Site</h3>
+                        <p class="text-xs text-stone-500">Informări publice ale Asociației Lupii Tineri (CIF 33341250)</p>
+                    </div>
+                </div>
+                <ul id="public-mentions-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm"></ul>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-forest-700 font-semibold text-sm uppercase tracking-wider">Dialog Comunitar & Adopții</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">
+                            Contactează Asociația Lupii Tineri
+                        </h2>
+                        <p class="text-stone-600 mt-3 text-sm sm:text-base">
+                            Pentru cereri de adopție, sesizări privind câinii fără stăpân de pe raza orașului Buhuși sau informații legislative, ne poți scrie direct pe e-mail, pe Facebook sau prin formular.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-earth-200 shadow-sm space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 bg-forest-100 text-forest-800 rounded-xl">
+                                <i data-lucide="building" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-forest-900 text-sm">Date de Identificare</div>
+                                <div class="text-sm text-stone-700">Asociația Lupii Tineri • CIF: <strong>33341250</strong></div>
+                                <div class="text-xs text-stone-500">Gestionarea câinilor fără stăpân – Orașul Buhuși, Jud. Bacău</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 bg-forest-100 text-forest-800 rounded-xl">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-forest-900 text-sm">E-mail Oficial</div>
+                                <a href="mailto:asociatia.lupiitineri@yahoo.com" class="text-sm text-amberbtn-600 hover:underline font-medium">
+                                    asociatia.lupiitineri@yahoo.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 bg-blue-50 text-blue-700 rounded-xl">
+                                <i data-lucide="facebook" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-forest-900 text-sm">Pagină Facebook</div>
+                                <a href="https://www.facebook.com/search/top?q=Asociatia%20Lupii%20Tineri" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-700 hover:underline font-medium">
+                                    Asociația Lupii Tineri
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-forest-900 text-white rounded-2xl p-5 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs text-forest-300 uppercase tracking-wider">Monitorizare Site</div>
+                            <div class="text-sm font-medium mt-0.5">Accesări înregistrate: <strong id="footer-visits-display" class="text-amberbtn-500">0</strong></div>
+                        </div>
+                        <button type="button" onclick="openAdminModal()" class="text-xs bg-forest-800 hover:bg-forest-700 px-3 py-2 rounded-lg border border-forest-700 transition">
+                            Panou Admin
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-earth-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-forest-900 mb-1">Căsuță de Mesaje & Sesizări</h3>
+                        <p class="text-xs sm:text-sm text-stone-500 mb-6">
+                            Trimite mesajul direct către <strong>asociatia.lupiitineri@yahoo.com</strong>, pe <strong>Facebook: Asociația Lupii Tineri</strong> sau înregistrează-l în evidența site-ului.
+                        </p>
+
+                        <form id="general-contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Numele dvs. *</label>
+                                    <input type="text" id="contact-name" required placeholder="Ex: Popescu Andrei" class="w-full px-4 py-2.5 rounded-xl border border-earth-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Telefon / E-mail *</label>
+                                    <input type="text" id="contact-info" required placeholder="Ex: 07xx xxx xxx / email" class="w-full px-4 py-2.5 rounded-xl border border-earth-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Subiect</label>
+                                <select id="contact-type" class="w-full px-4 py-2.5 rounded-xl border border-earth-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm bg-white">
+                                    <option value="Solicitare Adopție">Solicitare Adopție Câine</option>
+                                    <option value="Sesizare Câini fără Stăpân Buhuși">Sesizare Câini fără Stăpân (Buhuși)</option>
+                                    <option value="Informații Sterilizare / Legislație">Întrebare Legislație / Sterilizare</option>
+                                    <option value="Mențiune / Colaborare">Mențiune / Propunere Colaborare</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Mesajul dvs. *</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Scrieți aici mesajul sau sesizarea..." class="w-full px-4 py-2.5 rounded-xl border border-earth-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm"></textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button type="submit" class="bg-forest-800 hover:bg-forest-900 text-white px-5 py-3 rounded-xl font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    <span>Salvează Mesajul</span>
+                                </button>
+                                <button type="button" onclick="sendGeneralEmailDirect()" class="bg-amberbtn-500 hover:bg-amberbtn-600 text-white px-5 py-3 rounded-xl font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                    <span>Trimite pe Yahoo Mail</span>
+                                </button>
+                                <a href="https://www.facebook.com/search/top?q=Asociatia%20Lupii%20Tineri" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+                                    <i data-lucide="facebook" class="w-4 h-4"></i>
+                                    <span>Mesaj Facebook</span>
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBSOL -->
+    <footer class="bg-forest-950 text-forest-200 py-10 border-t border-forest-800 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-center md:text-left">
+                <p class="font-serif font-bold text-white text-base">Asociația Lupii Tineri • CIF: 33341250</p>
+                <p class="text-xs text-forest-400 mt-1">
+                    Respectarea legislației din România (O.U.G. 155/2001, Legea 205/2004, Ordin ANSVSA 1/2014) • Orașul Buhuși, Jud. Bacău
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+                <a href="mailto:asociatia.lupiitineri@yahoo.com" class="hover:text-white transition">asociatia.lupiitineri@yahoo.com</a>
+                <span>•</span>
+                <button type="button" onclick="openAdminModal()" class="text-amberbtn-500 hover:underline font-semibold">
+                    Panou Admin & Export HTML
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL ADOPȚIE CÂINE -->
+    <div id="adopt-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-earth-200">
+            <div class="bg-forest-900 text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <span class="text-xs text-amberbtn-500 font-bold uppercase">Căsuță Mesaje Adopție</span>
+                    <h3 id="adopt-modal-title" class="font-serif text-xl font-bold">Adoptă-l pe ...</h3>
+                </div>
+                <button type="button" onclick="closeAdoptModal()" class="p-1.5 rounded-lg hover:bg-forest-800 text-forest-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="adopt-dog-form" class="p-6 space-y-4">
+                <input type="hidden" id="adopt-dog-name">
+                <div class="bg-forest-50 p-3 rounded-xl border border-forest-200 text-xs text-forest-900">
+                    Cățelul se adoptă gratuit din adăpostul <strong>Asociației Lupii Tineri (Buhuși)</strong>, fiind microcipat, vaccinat, deparazitat și sterilizat.
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Numele și Prenumele dvs. *</label>
+                    <input type="text" id="adopt-sender-name" required placeholder="Ex: Ionescu Maria" class="w-full px-3.5 py-2.5 rounded-xl border border-earth-300 text-sm focus:ring-2 focus:ring-forest-600 outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Telefon *</label>
+                        <input type="tel" id="adopt-sender-phone" required placeholder="07xx xxx xxx" class="w-full px-3.5 py-2.5 rounded-xl border border-earth-300 text-sm focus:ring-2 focus:ring-forest-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Localitatea *</label>
+                        <input type="text" id="adopt-sender-city" required placeholder="Ex: Buhuși / Bacău" class="w-full px-3.5 py-2.5 rounded-xl border border-earth-300 text-sm focus:ring-2 focus:ring-forest-600 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Condiții oferite & Mesaj *</label>
+                    <textarea id="adopt-sender-message" rows="3" required placeholder="Menționați dacă locuiți la curte împrejmuită sau apartament și de ce doriți acest cățel..." class="w-full px-3.5 py-2.5 rounded-xl border border-earth-300 text-sm focus:ring-2 focus:ring-forest-600 outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 space-y-2.5">
+                    <button type="submit" class="w-full bg-forest-800 hover:bg-forest-900 text-white py-3 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Înregistrează Cererea pe Site</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="sendAdoptEmail()" class="bg-amberbtn-500 hover:bg-amberbtn-600 text-white py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>Trimite pe Yahoo Mail</span>
+                        </button>
+                        <a href="https://www.facebook.com/search/top?q=Asociatia%20Lupii%20Tineri" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                            <span>Mesaj pe Facebook</span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PANOU ADMIN -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-earth-300">
+            <div class="bg-forest-900 text-white px-6 py-4 flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="sliders" class="w-6 h-6 text-amberbtn-500"></i>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold">Panou Administrare – Asociația Lupii Tineri</h3>
+                        <p class="text-xs text-forest-300">Editare punctuală texte/poze, căței spre adopție, statistici și export <code>index.html</code></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-admin-logout" onclick="handleAdminLogout()" class="hidden bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold items-center gap-1.5 transition">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Ieșire</span>
+                    </button>
+                    <button type="button" onclick="closeAdminModal()" class="p-2 rounded-lg hover:bg-forest-800 text-forest-200">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-login-screen" class="p-6 sm:p-8 max-w-md mx-auto my-auto text-center space-y-4 overflow-y-auto">
+                <div class="w-14 h-14 bg-forest-100 text-forest-800 rounded-2xl flex items-center justify-center mx-auto">
+                    <i data-lucide="key-round" class="w-7 h-7"></i>
+                </div>
+                <h4 class="text-xl font-bold text-forest-900">Autentificare Administrator</h4>
+                <p class="text-sm text-stone-600">
+                    Introduceți parola administratorului pentru a modifica fotografii, texte, căței și pentru a descărca fișierul <code>index.html</code> actualizat.
+                </p>
+
+                <form id="admin-login-form" class="space-y-3 text-left">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Parolă Administrator *</label>
+                        <input type="password" id="admin-password-input" required placeholder="Parola inițială: LupiiBuhusi#2026" class="w-full px-4 py-2.5 rounded-xl border border-earth-300 text-sm focus:ring-2 focus:ring-forest-600 outline-none">
+                    </div>
+
+                    <div id="login-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-xl font-medium"></div>
+
+                    <div class="flex gap-2 justify-center pt-2">
+                        <button type="submit" class="flex-1 bg-forest-800 hover:bg-forest-900 text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition">
+                            Intră în Panou
+                        </button>
+                        <button type="button" onclick="closeAdminModal()" class="bg-earth-100 hover:bg-earth-200 text-stone-700 px-4 py-2.5 rounded-xl font-semibold text-sm transition">
+                            Închide
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="admin-dashboard" class="hidden flex-1 flex-col overflow-hidden">
+                <div class="bg-earth-100 px-4 sm:px-6 py-2.5 border-b border-earth-200 flex flex-wrap gap-2 shrink-0">
+                    <button type="button" onclick="switchAdminTab('adm-dogs')" id="btn-adm-dogs" class="adm-tab-btn bg-forest-800 text-white px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">
+                        1. Căței spre Adopție
+                    </button>
+                    <button type="button" onclick="switchAdminTab('adm-content')" id="btn-adm-content" class="adm-tab-btn bg-white text-stone-700 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-earth-300">
+                        2. Editare Texte & Imagini
+                    </button>
+                    <button type="button" onclick="switchAdminTab('adm-stats')" id="btn-adm-stats" class="adm-tab-btn bg-white text-stone-700 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-earth-300">
+                        3. Mesaje, Mențiuni & Accesări
+                    </button>
+                    <button type="button" onclick="switchAdminTab('adm-export')" id="btn-adm-export" class="adm-tab-btn bg-white text-stone-700 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-earth-300">
+                        4. Export HTML & Parolă
+                    </button>
+                </div>
+
+                <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
+                    <!-- TAB 1: CĂȚEI -->
+                    <div id="adm-dogs" class="adm-tab-content space-y-6">
+                        <div class="bg-forest-50 p-5 rounded-xl border border-forest-200">
+                            <h4 id="dog-form-heading" class="font-bold text-forest-900 text-base mb-3">Adaugă un Cățel Nou spre Adopție</h4>
+                            <form id="admin-dog-form" class="space-y-3">
+                                <input type="hidden" id="edit-dog-id">
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-700 mb-1">Nume Cățel *</label>
+                                        <input type="text" id="dog-name" required placeholder="Ex: Azor" class="w-full px-3 py-2 rounded-lg border border-earth-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-700 mb-1">Zona din care provine *</label>
+                                        <input type="text" id="dog-zone" required placeholder="Ex: Cartier Orbic, Buhuși" class="w-full px-3 py-2 rounded-lg border border-earth-300 text-sm bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-700 mb-1">Dimensiune *</label>
+                                        <select id="dog-size" class="w-full px-3 py-2 rounded-lg border border-earth-300 text-sm bg-white">
+                                            <option value="Mică">Mică</option>
+                                            <option value="Medie" selected>Medie</option>
+                                            <option value="Mare">Mare</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-700 mb-1">Status *</label>
+                                        <select id="dog-status" class="w-full px-3 py-2 rounded-lg border border-earth-300 text-sm bg-white">
+                                            <option value="Disponibil">Disponibil spre adopție</option>
+                                            <option value="Adoptat">Adoptat</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-700 mb-1">Scurtă descriere *</label>
+                                        <textarea id="dog-desc" rows="2" required placeholder="Caracter, vârstă, comportament..." class="w-full px-3 py-2 rounded-lg border border-earth-300 text-sm bg-white"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-stone-700 mb-1">Necesitățile adoptatorilor *</label>
+                                        <textarea id="dog-needs" rows="2" required placeholder="Ex: Curte împrejmuită, familie răbdătoare..." class="w-full px-3 py-2 rounded-lg border border-earth-300 text-sm bg-white"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2 pt-1">
+                                    <label class="block text-xs font-semibold text-stone-700">Fotografii Cățel (2–3 imagini – URL sau încărcare din dispozitiv):</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div class="bg-white p-2.5 rounded-lg border border-earth-300 space-y-1.5">
+                                            <span class="text-xs font-bold text-forest-800">Foto 1 (Principală) *</span>
+                                            <input type="text" id="dog-photo-1" required placeholder="URL imagine..." class="w-full px-2 py-1.5 rounded border border-earth-200 text-xs">
+                                            <input type="file" accept="image/*" onchange="handleFileUpload(this, 'dog-photo-1')" class="text-xs w-full">
+                                        </div>
+                                        <div class="bg-white p-2.5 rounded-lg border border-earth-300 space-y-1.5">
+                                            <span class="text-xs font-bold text-forest-800">Foto 2</span>
+                                            <input type="text" id="dog-photo-2" placeholder="URL imagine..." class="w-full px-2 py-1.5 rounded border border-earth-200 text-xs">
+                                            <input type="file" accept="image/*" onchange="handleFileUpload(this, 'dog-photo-2')" class="text-xs w-full">
+                                        </div>
+                                        <div class="bg-white p-2.5 rounded-lg border border-earth-300 space-y-1.5">
+                                            <span class="text-xs font-bold text-forest-800">Foto 3</span>
+                                            <input type="text" id="dog-photo-3" placeholder="URL imagine..." class="w-full px-2 py-1.5 rounded border border-earth-200 text-xs">
+                                            <input type="file" accept="image/*" onchange="handleFileUpload(this, 'dog-photo-3')" class="text-xs w-full">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2 pt-2">
+                                    <button type="submit" class="bg-amberbtn-500 hover:bg-amberbtn-600 text-white px-5 py-2 rounded-xl font-semibold text-sm">
+                                        Salvează Cățelul
+                                    </button>
+                                    <button type="button" onclick="resetDogForm()" class="bg-white border border-earth-300 text-stone-700 px-4 py-2 rounded-xl font-semibold text-sm">
+                                        Resetează Formular
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-forest-900 text-base mb-3">Căței existenți în galerie</h4>
+                            <div id="admin-dogs-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: TEXTE & IMAGINI -->
+                    <div id="adm-content" class="adm-tab-content hidden space-y-6">
+                        <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-bold text-amber-900 text-sm">Editare Punctuală Direct pe Pagină</h4>
+                                <p class="text-xs text-amber-800 mt-0.5">
+                                    Activează modul vizual pentru a da click direct pe orice paragraf sau fotografie din site și a o înlocui fără să modifici restul articolului.
+                                </p>
+                            </div>
+                            <button type="button" onclick="activateInlineFromModal()" class="bg-amberbtn-500 hover:bg-amberbtn-600 text-white px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shrink-0">
+                                Activează Editarea Directă
+                            </button>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-forest-900 text-base">Înlocuire Rapidă Fotografii Principale</h4>
+                            <div id="admin-site-images-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: STATISTICI, MESAJE & MENȚIUNI -->
+                    <div id="adm-stats" class="adm-tab-content hidden space-y-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="bg-forest-50 p-4 rounded-xl border border-forest-200">
+                                <div class="text-xs text-forest-700 font-semibold uppercase">Accesări Site</div>
+                                <div id="adm-kpi-visits" class="text-2xl font-bold text-forest-900 mt-1">0</div>
+                            </div>
+                            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                                <div class="text-xs text-amber-800 font-semibold uppercase">Mesaje Primite</div>
+                                <div id="adm-kpi-messages" class="text-2xl font-bold text-amber-900 mt-1">0</div>
+                            </div>
+                            <div class="bg-earth-50 p-4 rounded-xl border border-earth-200">
+                                <div class="text-xs text-stone-600 font-semibold uppercase">Câini în Adopție</div>
+                                <div id="adm-kpi-dogs" class="text-2xl font-bold text-forest-900 mt-1">0</div>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                                <div class="text-xs text-blue-800 font-semibold uppercase">Mențiuni Site</div>
+                                <div id="adm-kpi-mentions" class="text-2xl font-bold text-blue-900 mt-1">0</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-earth-50 p-4 sm:p-5 rounded-xl border border-earth-200 space-y-3">
+                            <h4 class="font-bold text-forest-900 text-sm sm:text-base flex items-center gap-2">
+                                <i data-lucide="bookmark" class="w-4 h-4 text-amberbtn-600"></i>
+                                Mențiuni & Informări legate de Site
+                            </h4>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="new-mention-input" placeholder="Adaugă o mențiune nouă..." class="flex-1 px-3.5 py-2 rounded-lg border border-earth-300 text-sm bg-white">
+                                <button type="button" onclick="addMention()" class="bg-forest-800 hover:bg-forest-900 text-white px-4 py-2 rounded-lg text-sm font-semibold">
+                                    + Adaugă Mențiune
+                                </button>
+                            </div>
+                            <ul id="mentions-list" class="space-y-2 text-sm"></ul>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-forest-900 text-sm sm:text-base">Mesaje & Solicitări de Adopție Înregistrate</h4>
+                                <button type="button" onclick="clearMessages()" class="text-xs text-red-600 hover:underline font-semibold">Șterge mesajele</button>
+                            </div>
+                            <div id="admin-messages-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: EXPORT & PAROLĂ -->
+                    <div id="adm-export" class="adm-tab-content hidden space-y-6">
+                        <div class="bg-forest-50 p-5 sm:p-6 rounded-2xl border border-forest-200 space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="p-3 bg-forest-800 text-white rounded-xl shrink-0">
+                                    <i data-lucide="download" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-forest-900 text-lg">Descarcă <code>index.html</code> Actualizat</h4>
+                                    <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
+                                        Generează fișierul <code>index.html</code> complet, cu toate modificările efectuate la căței, fotografii, texte, mențiuni și parolă incluse, gata de încărcat pe găzduirea web.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" onclick="downloadUpdatedHtmlFile()" class="bg-amberbtn-500 hover:bg-amberbtn-600 text-white px-6 py-3 rounded-xl font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                                    <i data-lucide="file-down" class="w-4 h-4"></i>
+                                    <span>Descarcă index.html actualizat</span>
+                                </button>
+                                <button type="button" onclick="resetAllDefaults()" class="bg-white hover:bg-red-50 text-red-700 border border-red-200 px-4 py-3 rounded-xl font-semibold text-sm transition">
+                                    Resetează la Valorile Inițiale
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-earth-50 p-5 sm:p-6 rounded-2xl border border-earth-200 space-y-3">
+                            <h4 class="font-bold text-forest-900 text-base">Schimbă Parola de Administrator</h4>
+                            <p class="text-xs text-stone-600">
+                                Parola inițială este <code>LupiiBuhusi#2026</code>. După schimbarea parolei, apăsați „Descarcă index.html actualizat” pentru a o salva permanent în fișier.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-2.5 max-w-md">
+                                <input type="password" id="new-admin-password" placeholder="Noua parolă (min. 6 caractere)" class="flex-1 px-3.5 py-2 rounded-xl border border-earth-300 text-sm bg-white">
+                                <button type="button" onclick="changeAdminPassword()" class="bg-forest-800 hover:bg-forest-900 text-white px-4 py-2 rounded-xl font-semibold text-sm">
+                                    Actualizează Parola
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDITARE INDIVIDUALĂ ELEMENT -->
+    <div id="element-editor-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-earth-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-earth-200 pb-3">
+                <h3 id="element-editor-title" class="font-bold text-forest-900 text-lg">Modifică Element</h3>
+                <button type="button" onclick="closeElementEditor()" class="text-stone-500 hover:text-stone-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="element-editor-body" class="space-y-3"></div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeElementEditor()" class="px-4 py-2 rounded-xl border border-earth-300 text-sm font-semibold text-stone-700">
+                    Anulează
+                </button>
+                <button type="button" onclick="saveElementEdit()" class="px-5 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold">
+                    Salvează Modificarea
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICARE -->
+    <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 bg-forest-950 text-white px-5 py-3.5 rounded-xl shadow-xl border border-forest-700 flex items-center gap-3 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-amberbtn-500"></i>
+        <span id="toast-text">Acțiune realizată cu succes!</span>
+    </div>
+
+    <!-- STARE INCORPORATĂ -->
+    <script id="embedded-site-state" type="application/json">
+{
+  "adminPass": "LupiiBuhusi#2026",
+  "mentions": [
+    {
+      "id": "m1",
+      "date": "2026-11-15",
+      "text": "Înregistrare oficială Asociația Lupii Tineri (CIF 33341250) – Program informare legislativă și mediere Buhuși."
+    },
+    {
+      "id": "m2",
+      "date": "2026-12-01",
+      "text": "Activitate concesionată: Gestionarea câinilor fără stăpân de pe raza orașului Buhuși, cu promovarea sterilizării și adopției responsabile."
+    }
+  ],
+  "dogs": [
+    {
+      "id": "dog-1",
+      "name": "Buhuș",
+      "zone": "Zona Gării Buhuși",
+      "size": "Medie",
+      "status": "Disponibil",
+      "description": "Cățel blând, echilibrat și recunoscător, în vârstă de aproximativ 1 an și jumătate. Se înțelege foarte bine cu alți câini și adoră plimbările în lesă.",
+      "needs": "Curte bine împrejmuită sau apartament cu plimbări zilnice; familie răbdătoare și iubitoare.",
+      "photos": [
+        "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=800&q=80"
+      ]
+    },
+    {
+      "id": "dog-2",
+      "name": "Maya",
+      "zone": "Cartier Orbic, Buhuși",
+      "size": "Mică",
+      "status": "Disponibil",
+      "description": "Fetiță jucăușă și afectuoasă, de talie mică (cca. 9 kg), sterilizată, vaccinată și microcipată. Foarte atașată de oameni și liniștită.",
+      "needs": "Ideală pentru apartament sau casă cu acces în interior; potrivită și pentru familii cu copii.",
+      "photos": [
+        "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80"
+      ]
+    },
+    {
+      "id": "dog-3",
+      "name": "Rex",
+      "zone": "Zona Parc / Centru Buhuși",
+      "size": "Mare",
+      "status": "Disponibil",
+      "description": "Mascul impunător, inteligent și loial, în vârstă de 2 ani. Este un câine calm, curat, care răspunde repede la comenzi de bază.",
+      "needs": "Curte spațioasă și sigur împrejmuită, cu cușcă izolată termic pentru iarnă; stăpân responsabil.",
+      "photos": [
+        "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=800&q=80"
+      ]
+    }
+  ],
+  "texts": {},
+  "images": {}
+}
+    </script>
+
+    <!-- LOGICĂ JAVASCRIPT -->
+    <script>
+        const STORAGE_KEYS = {
+            VISITS: 'lupii_tineri_visits_v4',
+            MESSAGES: 'lupii_tineri_messages_v4',
+            MENTIONS: 'lupii_tineri_mentions_v4',
+            DOGS: 'lupii_tineri_dogs_v4',
+            TEXTS: 'lupii_tineri_texts_v4',
+            IMAGES: 'lupii_tineri_images_v4',
+            PASS: 'lupii_tineri_admin_pass_v4'
+        };
+
+        const IMAGE_LABELS = {
+            hero_image: 'Fotografie Principală (Secțiunea Acasă)',
+            shelter_image: 'Fotografie Adăpost Buhuși',
+            winter_image: 'Fotografie Ghid Iarnă (Mediul Rural)',
+            kids_image: 'Fotografie Educație Copii și Tineri'
+        };
+
+        function readEmbeddedState() {
+            try {
+                const raw = document.getElementById('embedded-site-state')?.textContent || '{}';
+                return JSON.parse(raw);
+            } catch (e) {
+                return {};
+            }
+        }
+
+        const embeddedState = readEmbeddedState();
+
+        let state = {
+            visits: 0,
+            messages: [],
+            mentions: [],
+            dogs: [],
+            texts: {},
+            images: {},
+            adminPass: embeddedState.adminPass || 'LupiiBuhusi#2026',
+            currentFilter: 'Toate',
+            slideIndices: {},
+            isAdminAuthenticated: false,
+            inlineEditMode: false,
+            editingTarget: null
+        };
+
+        function loadInitialState() {
+            const currentVisits = parseInt(localStorage.getItem(STORAGE_KEYS.VISITS) || '1', 10);
+            state.visits = currentVisits + 1;
+            localStorage.setItem(STORAGE_KEYS.VISITS, state.visits.toString());
+
+            state.adminPass = localStorage.getItem(STORAGE_KEYS.PASS) || state.adminPass;
+            state.messages = JSON.parse(localStorage.getItem(STORAGE_KEYS.MESSAGES) || '[]');
+
+            const savedMentions = localStorage.getItem(STORAGE_KEYS.MENTIONS);
+            state.mentions = savedMentions
+                ? JSON.parse(savedMentions)
+                : JSON.parse(JSON.stringify(embeddedState.mentions || []));
+
+            const savedDogs = localStorage.getItem(STORAGE_KEYS.DOGS);
+            state.dogs = savedDogs
+                ? JSON.parse(savedDogs)
+                : JSON.parse(JSON.stringify(embeddedState.dogs || []));
+
+            const savedTexts = localStorage.getItem(STORAGE_KEYS.TEXTS);
+            state.texts = savedTexts
+                ? JSON.parse(savedTexts)
+                : JSON.parse(JSON.stringify(embeddedState.texts || {}));
+
+            const savedImages = localStorage.getItem(STORAGE_KEYS.IMAGES);
+            state.images = savedImages
+                ? JSON.parse(savedImages)
+                : JSON.parse(JSON.stringify(embeddedState.images || {}));
+        }
+
+        function saveStateToStorage() {
+            localStorage.setItem(STORAGE_KEYS.DOGS, JSON.stringify(state.dogs));
+            localStorage.setItem(STORAGE_KEYS.MENTIONS, JSON.stringify(state.mentions));
+            localStorage.setItem(STORAGE_KEYS.TEXTS, JSON.stringify(state.texts));
+            localStorage.setItem(STORAGE_KEYS.IMAGES, JSON.stringify(state.images));
+            localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(state.messages));
+            localStorage.setItem(STORAGE_KEYS.PASS, state.adminPass);
+        }
+
+        function updateStatsDisplays() {
+            document.getElementById('top-visits-count').textContent = state.visits;
+            document.getElementById('footer-visits-display').textContent = state.visits;
+            document.getElementById('adm-kpi-visits').textContent = state.visits;
+            document.getElementById('adm-kpi-messages').textContent = state.messages.length;
+            document.getElementById('adm-kpi-dogs').textContent = state.dogs.length;
+            document.getElementById('adm-kpi-mentions').textContent = state.mentions.length;
+        }
+
+        function applySavedTextsAndImages() {
+            document.querySelectorAll('[data-editable]').forEach(el => {
+                const key = el.getAttribute('data-editable');
+                if (state.texts[key]) {
+                    el.innerHTML = state.texts[key];
+                }
+            });
+
+            document.querySelectorAll('[data-editable-img]').forEach(img => {
+                const key = img.getAttribute('data-editable-img');
+                if (state.images[key]) {
+                    img.src = state.images[key];
+                }
+            });
+        }
+
+        function renderPublicMentions() {
+            const list = document.getElementById('public-mentions-list');
+            if (!list) return;
+            list.innerHTML = state.mentions.map(item => `
+                <li class="bg-earth-50 p-3.5 rounded-xl border border-earth-200 flex items-start gap-2.5">
+                    <span class="text-xs font-bold bg-forest-800 text-white px-2 py-0.5 rounded shrink-0 mt-0.5">${item.date}</span>
+                    <span class="text-stone-700">${item.text}</span>
+                </li>
+            `).join('');
+        }
+
+        function renderDogsGrid() {
+            const grid = document.getElementById('dogs-grid');
+            if (!grid) return;
+
+            const filtered = state.currentFilter === 'Toate'
+                ? state.dogs
+                : state.dogs.filter(d => d.size === state.currentFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-earth-200">
+                        <p class="text-stone-600">Nu există momentan căței înregistrați pentru această dimensiune.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(dog => {
+                const photos = dog.photos && dog.photos.length > 0
+                    ? dog.photos
+                    : ['https://placehold.co/800x600/2b503c/ffffff?text=Catel+Adoptie'];
+                if (state.slideIndices[dog.id] === undefined || state.slideIndices[dog.id] >= photos.length) {
+                    state.slideIndices[dog.id] = 0;
+                }
+                const currentIdx = state.slideIndices[dog.id];
+                const isAdopted = dog.status === 'Adoptat';
+
+                const dotsHtml = photos.length > 1 ? `
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/45 px-2.5 py-1 rounded-full">
+                        ${photos.map((_, idx) => `
+                            <button type="button" onclick="setDogSlide('${dog.id}', ${idx})"
+                                    class="w-2 h-2 rounded-full transition ${idx === currentIdx ? 'bg-amberbtn-500 scale-125' : 'bg-white/75 hover:bg-white'}"
+                                    aria-label="Foto ${idx + 1}"></button>
+                        `).join('')}
+                    </div>` : '';
+
+                const arrowsHtml = photos.length > 1 ? `
+                    <button type="button" onclick="prevDogSlide('${dog.id}')" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition z-10" aria-label="Anterior">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button type="button" onclick="nextDogSlide('${dog.id}')" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition z-10" aria-label="Următor">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>` : '';
+
+                return `
+                <article class="bg-white rounded-2xl overflow-hidden border border-earth-200 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="relative h-64 bg-stone-200 overflow-hidden">
+                        <img src="${photos[currentIdx]}"
+                             onerror="this.src='https://placehold.co/800x600/2b503c/ffffff?text=${encodeURIComponent(dog.name)}'"
+                             alt="${dog.name} - Adopție Asociația Lupii Tineri"
+                             class="w-full h-full object-cover transition duration-300 ${isAdopted ? 'grayscale-[40%]' : ''}">
+
+                        <span class="absolute top-3 left-3 ${isAdopted ? 'bg-emerald-700' : 'bg-forest-900/90'} text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            ${isAdopted ? 'Adoptat' : 'Dimensiune: ' + dog.size}
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/95 text-forest-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">
+                            ${currentIdx + 1} / ${photos.length} foto
+                        </span>
+
+                        ${arrowsHtml}
+                        ${dotsHtml}
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-serif text-xl font-bold text-forest-900">${dog.name}</h3>
+                                <span class="text-xs font-medium text-earth-800 bg-earth-100 px-2.5 py-1 rounded-lg flex items-center gap-1 shrink-0">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberbtn-600"></i>
+                                    ${dog.zone}
+                                </span>
+                            </div>
+
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                ${dog.description}
+                            </p>
+
+                            <div class="bg-forest-50 p-3 rounded-xl border border-forest-100 text-xs text-forest-900">
+                                <strong class="block text-forest-800 mb-0.5">Necesitățile adoptatorilor:</strong>
+                                <span>${dog.needs}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            ${isAdopted
+                                ? `<div class="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 py-3 px-4 rounded-xl font-semibold text-sm text-center">Și-a găsit o familie iubitoare!</div>`
+                                : `<button type="button" onclick="openAdoptModal('${dog.id}')" class="w-full bg-amberbtn-500 hover:bg-amberbtn-600 text-white py-3 px-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                                    <span>Adoptă-l pe ${dog.name} / Trimite Mesaj</span>
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function nextDogSlide(dogId) {
+            const dog = state.dogs.find(d => d.id === dogId);
+            if (!dog || !dog.photos.length) return;
+            state.slideIndices[dogId] = (state.slideIndices[dogId] + 1) % dog.photos.length;
+            renderDogsGrid();
+        }
+
+        function prevDogSlide(dogId) {
+            const dog = state.dogs.find(d => d.id === dogId);
+            if (!dog || !dog.photos.length) return;
+            state.slideIndices[dogId] = (state.slideIndices[dogId] - 1 + dog.photos.length) % dog.photos.length;
+            renderDogsGrid();
+        }
+
+        function setDogSlide(dogId, index) {
+            state.slideIndices[dogId] = index;
+            renderDogsGrid();
+        }
+
+        function filterDogs(size) {
+            state.currentFilter = size;
+            document.querySelectorAll('.dog-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === size) {
+                    btn.className = 'dog-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-forest-800 text-white transition';
+                } else {
+                    btn.className = 'dog-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white text-stone-700 hover:bg-forest-50 border border-earth-300 transition';
+                }
+            });
+            renderDogsGrid();
+        }
+
+        function switchLawTab(tabId) {
+            document.querySelectorAll('.law-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.law-tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-earth-50', 'text-stone-700');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('bg-earth-50', 'text-stone-700');
+        }
+
+        function openAdoptModal(dogId) {
+            const dog = state.dogs.find(d => d.id === dogId);
+            if (!dog) return;
+            document.getElementById('adopt-dog-name').value = dog.name;
+            document.getElementById('adopt-modal-title').textContent = `Solicitare Adopție: ${dog.name} (${dog.zone})`;
+            document.getElementById('adopt-modal').classList.remove('hidden');
+        }
+
+        function closeAdoptModal() {
+            document.getElementById('adopt-modal').classList.add('hidden');
+            document.getElementById('adopt-dog-form').reset();
+        }
+
+        function sendAdoptEmail() {
+            const dogName = document.getElementById('adopt-dog-name').value;
+            const sender = document.getElementById('adopt-sender-name').value || 'Cetățean interesat';
+            const phone = document.getElementById('adopt-sender-phone').value || '-';
+            const city = document.getElementById('adopt-sender-city').value || 'Buhuși';
+            const msg = document.getElementById('adopt-sender-message').value || `Doresc informații pentru adopția cățelului ${dogName}.`;
+
+            const subject = encodeURIComponent(`Solicitare Adopție - ${dogName} (Asociația Lupii Tineri)`);
+            const body = encodeURIComponent(`Bună ziua,\n\nDoresc să adopt cățelul: ${dogName}\nNume solicitant: ${sender}\nTelefon: ${phone}\nLocalitate: ${city}\n\nDetalii:\n${msg}`);
+            window.location.href = `mailto:asociatia.lupiitineri@yahoo.com?subject=${subject}&body=${body}`;
+        }
+
+        function sendGeneralEmailDirect() {
+            const name = document.getElementById('contact-name').value || 'Vizitator site';
+            const info = document.getElementById('contact-info').value || '-';
+            const type = document.getElementById('contact-type').value;
+            const msg = document.getElementById('contact-message').value || '';
+
+            const subject = encodeURIComponent(`${type} - ${name} (Asociația Lupii Tineri)`);
+            const body = encodeURIComponent(`Nume: ${name}\nContact: ${info}\nSubiect: ${type}\n\nMesaj:\n${msg}`);
+            window.location.href = `mailto:asociatia.lupiitineri@yahoo.com?subject=${subject}&body=${body}`;
+        }
+
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            document.getElementById('login-error-box').classList.add('hidden');
+            if (state.isAdminAuthenticated) {
+                document.getElementById('admin-login-screen').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('btn-admin-logout').classList.remove('hidden');
+                refreshAdminViews();
+            } else {
+                document.getElementById('admin-login-screen').classList.remove('hidden');
+                document.getElementById('admin-dashboard').classList.add('hidden');
+                document.getElementById('btn-admin-logout').classList.add('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function handleAdminLogout() {
+            state.isAdminAuthenticated = false;
+            document.getElementById('admin-status-pill').classList.add('hidden');
+            document.getElementById('top-admin-lock-icon').setAttribute('data-lucide', 'lock');
+            toggleInlineEdit(false);
+            openAdminModal();
+            lucide.createIcons();
+            showToast('Deconectat din Panoul Admin.');
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll('.adm-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.adm-tab-btn').forEach(btn => {
+                btn.className = 'adm-tab-btn bg-white text-stone-700 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-earth-300';
+            });
+            document.getElementById('btn-' + tabId).className = 'adm-tab-btn bg-forest-800 text-white px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold';
+        }
+
+        function refreshAdminViews() {
+            updateStatsDisplays();
+            renderAdminMessages();
+            renderMentionsList();
+            renderAdminDogsList();
+            renderAdminSiteImages();
+        }
+
+        function renderAdminMessages() {
+            const container = document.getElementById('admin-messages-list');
+            if (!container) return;
+
+            if (state.messages.length === 0) {
+                container.innerHTML = `<p class="text-sm text-stone-500 bg-white p-4 rounded-xl border border-earth-200">Nu există mesaje înregistrate momentan.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.messages.map(m => `
+                <div class="bg-white p-4 rounded-xl border border-earth-200 shadow-sm space-y-2">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span class="font-bold text-forest-900 text-sm">${m.sender} <span class="font-normal text-stone-500">(${m.contact})</span></span>
+                        <span class="text-xs bg-amber-100 text-amber-900 font-semibold px-2.5 py-0.5 rounded-full">${m.type}</span>
+                    </div>
+                    <p class="text-sm text-stone-700">${m.message}</p>
+                    <div class="text-xs text-stone-400">Data: ${m.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function clearMessages() {
+            state.messages = [];
+            saveStateToStorage();
+            refreshAdminViews();
+            showToast('Mesajele au fost șterse.');
+        }
+
+        function renderMentionsList() {
+            const list = document.getElementById('mentions-list');
+            if (!list) return;
+            list.innerHTML = state.mentions.map(item => `
+                <li class="bg-white p-3 rounded-lg border border-earth-200 flex justify-between items-center gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-forest-700 mr-2">[${item.date}]</span>
+                        <span class="text-stone-700">${item.text}</span>
+                    </div>
+                    <button type="button" onclick="deleteMention('${item.id}')" class="text-red-500 hover:text-red-700 text-xs font-semibold shrink-0">Șterge</button>
+                </li>
+            `).join('');
+        }
+
+        function addMention() {
+            const input = document.getElementById('new-mention-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const today = new Date().toISOString().split('T')[0];
+            state.mentions.unshift({ id: 'm-' + Date.now(), date: today, text });
+            saveStateToStorage();
+            input.value = '';
+            renderPublicMentions();
+            refreshAdminViews();
+            showToast('Mențiunea a fost adăugată!');
+        }
+
+        function deleteMention(id) {
+            state.mentions = state.mentions.filter(m => String(m.id) !== String(id));
+            saveStateToStorage();
+            renderPublicMentions();
+            refreshAdminViews();
+        }
+
+        function renderAdminDogsList() {
+            const container = document.getElementById('admin-dogs-list');
+            if (!container) return;
+
+            container.innerHTML = state.dogs.map(dog => `
+                <div class="bg-white p-3.5 rounded-xl border border-earth-200 flex items-center gap-3">
+                    <img src="${dog.photos[0]}" onerror="this.src='https://placehold.co/100x100/2b503c/ffffff?text=Foto'" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-forest-900 text-sm truncate">${dog.name} (${dog.size}) • <span class="text-xs font-normal text-amberbtn-600">${dog.status || 'Disponibil'}</span></div>
+                        <div class="text-xs text-stone-500 truncate">${dog.zone} • ${dog.photos.length} fotografii</div>
+                        <div class="flex gap-2 mt-2">
+                            <button type="button" onclick="editDogInAdmin('${dog.id}')" class="text-xs bg-forest-100 hover:bg-forest-200 text-forest-900 px-2.5 py-1 rounded font-semibold">Editează</button>
+                            <button type="button" onclick="deleteDog('${dog.id}')" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 px-2.5 py-1 rounded font-semibold">Șterge</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editDogInAdmin(dogId) {
+            const dog = state.dogs.find(d => d.id === dogId);
+            if (!dog) return;
+            document.getElementById('dog-form-heading').textContent = `Editează Cățelul: ${dog.name}`;
+            document.getElementById('edit-dog-id').value = dog.id;
+            document.getElementById('dog-name').value = dog.name;
+            document.getElementById('dog-zone').value = dog.zone;
+            document.getElementById('dog-size').value = dog.size;
+            document.getElementById('dog-status').value = dog.status || 'Disponibil';
+            document.getElementById('dog-desc').value = dog.description;
+            document.getElementById('dog-needs').value = dog.needs;
+            document.getElementById('dog-photo-1').value = dog.photos[0] || '';
+            document.getElementById('dog-photo-2').value = dog.photos[1] || '';
+            document.getElementById('dog-photo-3').value = dog.photos[2] || '';
+            showToast(`Datele pentru ${dog.name} au fost încărcate.`);
+        }
+
+        function deleteDog(dogId) {
+            state.dogs = state.dogs.filter(d => d.id !== dogId);
+            saveStateToStorage();
+            renderDogsGrid();
+            refreshAdminViews();
+            showToast('Cățelul a fost eliminat.');
+        }
+
+        function resetDogForm() {
+            document.getElementById('dog-form-heading').textContent = 'Adaugă un Cățel Nou spre Adopție';
+            document.getElementById('edit-dog-id').value = '';
+            document.getElementById('admin-dog-form').reset();
+        }
+
+        function handleFileUpload(input, targetInputId) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 700;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById(targetInputId).value = compressedDataUrl;
+                    showToast('Fotografie încărcată și optimizată!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderAdminSiteImages() {
+            const container = document.getElementById('admin-site-images-list');
+            if (!container) return;
+
+            container.innerHTML = Object.keys(IMAGE_LABELS).map(key => {
+                const imgEl = document.querySelector(`[data-editable-img="${key}"]`);
+                const currentSrc = imgEl ? imgEl.src : '';
+                return `
+                <div class="bg-earth-50 p-3.5 rounded-xl border border-earth-200 space-y-2">
+                    <div class="text-xs font-bold text-forest-900">${IMAGE_LABELS[key]}</div>
+                    <img src="${currentSrc}" class="w-full h-28 object-cover rounded-lg border border-earth-300">
+                    <input type="text" id="site-img-url-${key}" value="${currentSrc}" class="w-full px-2.5 py-1.5 rounded border border-earth-300 text-xs bg-white">
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="file" accept="image/*" onchange="handleFileUpload(this, 'site-img-url-${key}')" class="text-xs w-44">
+                        <button type="button" onclick="saveSiteImageFromAdmin('${key}')" class="bg-forest-800 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+                            Aplică Poza
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function saveSiteImageFromAdmin(key) {
+            const newUrl = document.getElementById(`site-img-url-${key}`).value.trim();
+            if (!newUrl) return;
+            state.images[key] = newUrl;
+            saveStateToStorage();
+            applySavedTextsAndImages();
+            renderAdminSiteImages();
+            showToast('Fotografia secțiunii a fost înlocuită!');
+        }
+
+        function activateInlineFromModal() {
+            closeAdminModal();
+            toggleInlineEdit(true);
+        }
+
+        function toggleInlineEdit(enable) {
+            state.inlineEditMode = enable;
+            const banner = document.getElementById('inline-edit-banner');
+            if (enable) {
+                banner.classList.remove('hidden');
+                document.querySelectorAll('[data-editable], [data-editable-img]').forEach(el => {
+                    el.classList.add('editable-highlight');
+                });
+            } else {
+                banner.classList.add('hidden');
+                document.querySelectorAll('.editable-highlight').forEach(el => {
+                    el.classList.remove('editable-highlight');
+                });
+            }
+        }
+
+        function openElementEditor(element) {
+            const isImg = element.hasAttribute('data-editable-img');
+            const key = isImg ? element.getAttribute('data-editable-img') : element.getAttribute('data-editable');
+            state.editingTarget = { element, isImg, key };
+
+            const title = document.getElementById('element-editor-title');
+            const body = document.getElementById('element-editor-body');
+
+            if (isImg) {
+                title.textContent = 'Înlocuiește doar această Fotografie';
+                body.innerHTML = `
+                    <p class="text-xs text-stone-600">Introduceți un link nou (URL) sau încărcați o fotografie din dispozitiv:</p>
+                    <input type="text" id="inline-edit-input" value="${element.src}" class="w-full px-3 py-2 rounded-xl border border-earth-300 text-sm">
+                    <div class="pt-1">
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Sau încarcă din calculator/telefon:</label>
+                        <input type="file" accept="image/*" onchange="handleFileUpload(this, 'inline-edit-input')" class="text-xs w-full">
+                    </div>
+                `;
+            } else {
+                title.textContent = 'Modifică doar acest Text';
+                body.innerHTML = `
+                    <p class="text-xs text-stone-600">Modificați textul de mai jos fără a afecta restul articolului:</p>
+                    <textarea id="inline-edit-input" rows="5" class="w-full px-3 py-2 rounded-xl border border-earth-300 text-sm leading-relaxed">${element.innerHTML.trim()}</textarea>
+                `;
+            }
+
+            document.getElementById('element-editor-modal').classList.remove('hidden');
+        }
+
+        function closeElementEditor() {
+            document.getElementById('element-editor-modal').classList.add('hidden');
+            state.editingTarget = null;
+        }
+
+        function saveElementEdit() {
+            if (!state.editingTarget) return;
+            const { element, isImg, key } = state.editingTarget;
+            const newValue = document.getElementById('inline-edit-input').value.trim();
+
+            if (newValue) {
+                if (isImg) {
+                    element.src = newValue;
+                    state.images[key] = newValue;
+                } else {
+                    element.innerHTML = newValue;
+                    state.texts[key] = newValue;
+                }
+                saveStateToStorage();
+                showToast('Element actualizat! Folosiți „Descarcă index.html actualizat” din Panoul Admin.');
+            }
+            closeElementEditor();
+        }
+
+        function changeAdminPassword() {
+            const input = document.getElementById('new-admin-password');
+            const pass = input.value.trim();
+            if (pass.length < 6) {
+                showToast('Introduceți o parolă de cel puțin 6 caractere.');
+                return;
+            }
+            state.adminPass = pass;
+            saveStateToStorage();
+            input.value = '';
+            showToast('Parola a fost actualizată! Exportați index.html pentru a o salva permanent.');
+        }
+
+        function downloadUpdatedHtmlFile() {
+            saveStateToStorage();
+            const updatedPayload = {
+                adminPass: state.adminPass,
+                mentions: state.mentions,
+                dogs: state.dogs,
+                texts: state.texts,
+                images: state.images
+            };
+
+            const cloneDoc = document.documentElement.cloneNode(true);
+            cloneDoc.querySelectorAll('.editable-highlight').forEach(el => {
+                el.classList.remove('editable-highlight');
+            });
+            const inlineBanner = cloneDoc.getElementById('inline-edit-banner');
+            if (inlineBanner) inlineBanner.classList.add('hidden');
+
+            const embeddedScript = cloneDoc.getElementById('embedded-site-state');
+            if (embeddedScript) {
+                embeddedScript.textContent = '\n' + JSON.stringify(updatedPayload, null, 2) + '\n    ';
+            }
+
+            const htmlOutput = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Fișierul index.html actualizat a fost descărcat!');
+        }
+
+        function resetAllDefaults() {
+            Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+            location.reload();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function setupEventListeners() {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pass = document.getElementById('admin-password-input').value;
+                const errorBox = document.getElementById('login-error-box');
+
+                if (pass === state.adminPass) {
+                    state.isAdminAuthenticated = true;
+                    errorBox.classList.add('hidden');
+                    document.getElementById('admin-password-input').value = '';
+                    document.getElementById('admin-status-pill').classList.remove('hidden');
+                    document.getElementById('top-admin-lock-icon').setAttribute('data-lucide', 'unlock');
+                    lucide.createIcons();
+                    openAdminModal();
+                    showToast('Autentificare reușită!');
+                } else {
+                    errorBox.textContent = 'Parolă incorectă. Parola inițială este: LupiiBuhusi#2026';
+                    errorBox.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('general-contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const msgData = {
+                    id: Date.now(),
+                    sender: document.getElementById('contact-name').value.trim(),
+                    contact: document.getElementById('contact-info').value.trim(),
+                    type: document.getElementById('contact-type').value,
+                    message: document.getElementById('contact-message').value.trim(),
+                    date: new Date().toLocaleString('ro-RO')
+                };
+                state.messages.unshift(msgData);
+                saveStateToStorage();
+                updateStatsDisplays();
+                e.target.reset();
+                showToast('Mesajul a fost înregistrat pe site!');
+            });
+
+            document.getElementById('adopt-dog-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const dogName = document.getElementById('adopt-dog-name').value;
+                const msgData = {
+                    id: Date.now(),
+                    sender: document.getElementById('adopt-sender-name').value.trim(),
+                    contact: `${document.getElementById('adopt-sender-phone').value.trim()} (${document.getElementById('adopt-sender-city').value.trim()})`,
+                    type: `Solicitare Adopție: ${dogName}`,
+                    message: document.getElementById('adopt-sender-message').value.trim(),
+                    date: new Date().toLocaleString('ro-RO')
+                };
+                state.messages.unshift(msgData);
+                saveStateToStorage();
+                updateStatsDisplays();
+                closeAdoptModal();
+                showToast(`Cererea de adopție pentru ${dogName} a fost înregistrată!`);
+            });
+
+            document.getElementById('admin-dog-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('edit-dog-id').value;
+                const photos = [
+                    document.getElementById('dog-photo-1').value.trim(),
+                    document.getElementById('dog-photo-2').value.trim(),
+                    document.getElementById('dog-photo-3').value.trim()
+                ].filter(url => url.length > 0);
+
+                const dogObj = {
+                    id: editId || 'dog-' + Date.now(),
+                    name: document.getElementById('dog-name').value.trim(),
+                    zone: document.getElementById('dog-zone').value.trim(),
+                    size: document.getElementById('dog-size').value,
+                    status: document.getElementById('dog-status').value,
+                    description: document.getElementById('dog-desc').value.trim(),
+                    needs: document.getElementById('dog-needs').value.trim(),
+                    photos
+                };
+
+                if (editId) {
+                    const idx = state.dogs.findIndex(d => d.id === editId);
+                    if (idx !== -1) state.dogs[idx] = dogObj;
+                } else {
+                    state.dogs.unshift(dogObj);
+                }
+
+                saveStateToStorage();
+                renderDogsGrid();
+                refreshAdminViews();
+                resetDogForm();
+                showToast('Profilul cățelului a fost salvat!');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!state.inlineEditMode || !state.isAdminAuthenticated) return;
+                const target = e.target.closest('[data-editable], [data-editable-img]');
+                if (target) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openElementEditor(target);
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadInitialState();
+            applySavedTextsAndImages();
+            renderDogsGrid();
+            renderPublicMentions();
+            updateStatsDisplays();
+            setupEventListeners();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
